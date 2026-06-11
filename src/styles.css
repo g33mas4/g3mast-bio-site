@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #020308;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 300;
+  background:
+    radial-gradient(circle at 12% 32%, rgba(111, 68, 255, 0.14), transparent 28rem),
+    radial-gradient(circle at 88% 62%, rgba(38, 205, 255, 0.11), transparent 28rem),
+    #020308;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.hero-shell::after {
+  position: absolute;
+  inset: auto 8% 0;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(164, 219, 255, 0.5), transparent);
+}
+
+.site-header {
+  position: fixed;
+  z-index: 50;
+  top: 24px;
+  left: 50%;
+  width: min(1328px, calc(100% - 40px));
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(2, 3, 8, 0.08);
+  box-shadow: none;
+  transform: translateX(-50%);
+  backdrop-filter: blur(18px);
+}
+
+.nickname-reveal {
+  animation: reveal-name 1.25s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  text-shadow: 0 0 34px rgba(93, 178, 255, 0.24);
+}
+
+.brand-mark {
+  display: inline-flex;
+  min-width: 76px;
+  align-items: center;
+}
+
+.brand-text {
+  display: inline-block;
+  animation: brand-swap 0.34s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  transform-origin: left center;
+}
+
+.type-cursor {
+  display: inline-block;
+  height: 1.25em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  border-right: 2px solid rgba(255, 255, 255, 0.86);
+  animation: caret 0.72s step-end infinite;
+}
+
+.code-panel {
+  animation: terminal-in 0.9s ease 0.65s both;
+}
+
+.section-kicker {
+  position: relative;
+  z-index: 0;
+  display: inline-block !important;
+  width: fit-content;
+  line-height: 1;
+}
+
+.section-kicker::after {
+  position: absolute;
+  z-index: -1;
+  right: auto;
+  bottom: -0.22em;
+  left: 0;
+  width: calc(100% + 0.45em);
+  height: 0.72em;
+  content: "";
+}
+
+.section-kicker-portfolio::after {
+  background: #c01865;
+}
+
+.section-kicker-live::after {
+  background: #138a9c;
+}
+
+.section-kicker-maintenance::after {
+  background: #1d9aaa;
+}
+
+.section-kicker-error::after {
+  background: #d8652a;
+}
+
+.maintenance-progress {
+  width: 68%;
+  background: linear-gradient(90deg, #38b8ca, #7c3aed, #d9f8ff);
+  box-shadow: 0 0 24px rgba(56, 184, 202, 0.36);
+  animation: maintenance-pulse 2.4s ease-in-out infinite;
+}
+
+[data-reveal] {
+  opacity: 0;
+  filter: blur(12px);
+  transform: translateY(34px);
+  transition:
+    opacity 0.72s cubic-bezier(0.2, 0.85, 0.2, 1),
+    filter 0.72s cubic-bezier(0.2, 0.85, 0.2, 1),
+    transform 0.72s cubic-bezier(0.2, 0.85, 0.2, 1);
+  will-change: opacity, filter, transform;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.reveal-grid > [data-reveal]:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.reveal-grid > [data-reveal]:nth-child(3) {
+  transition-delay: 0.16s;
+}
+
+.reveal-grid > [data-reveal]:nth-child(4) {
+  transition-delay: 0.24s;
+}
+
+.float-element {
+  animation: drift 8s ease-in-out infinite;
+}
+
+.float-element-delayed {
+  animation: drift 9s ease-in-out 0.8s infinite reverse;
+}
+
+@keyframes reveal-name {
+  0% {
+    opacity: 0;
+    filter: blur(18px);
+    transform: translateY(28px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes brand-swap {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(7px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes terminal-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes maintenance-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translateX(-4%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(12%);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tw-rotate-z, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(var(--tw-rotate-z, 0deg)) scale(1.03);
+  }
+}
+
+@media (max-width: 640px) {
+  pre {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+}
